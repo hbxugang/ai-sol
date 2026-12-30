@@ -1,0 +1,193 @@
+:root {
+  --vp-c-brand-1: #265fe7;
+  --vp-c-brand-2: #204dc9;
+  --vp-c-brand-soft: #eef4ff;
+  --vp-c-text-1: #141e32;
+  --vp-c-text-2: #4e5c72;
+  --vp-c-text-3: #69768b;
+  --vp-c-divider: #e1e6ef;
+  --vp-nav-height: 72px;
+  --vp-font-family-base: Inter, -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+  --paper: #f6f9ff;
+  --wrap: 1136px;
+}
+.dark {
+  --paper: #1d2531;
+  --vp-c-brand-1: #91b6ff;
+  --vp-c-brand-soft: #263554;
+  --vp-c-text-1: #edf1f8;
+  --vp-c-text-2: #c3cddd;
+  --vp-c-text-3: #a2afc4;
+  --vp-c-divider: #343c4a;
+}
+.wrap, .VPNavBar:not(.has-sidebar) .container {
+  width: 88%;
+  max-width: var(--wrap);
+  margin: 0 auto;
+}
+.VPNavBar:not(.has-sidebar) .wrapper { padding: 0 }
+.VPNavBar .VPNavBarTitle .title { font-size: 19px; font-weight: 700 }
+.VPNavBar .title .logo { height: 32px; width: 32px; margin-right: 10px }
+.VPNavBar .VPNavBarMenu { margin-right: auto; gap: 12px; padding-left: 44px }
+.VPNavBar .VPNavBarMenu .VPNavBarMenuLink,
+.VPNavBar .VPNavBarMenu .button { font-size: 15px }
+.VPNavBarMenu .VPNavBarMenuLink.active { box-shadow: inset 0 -3px var(--vp-c-brand-1) }
+.VPNavBar .VPNavBarSearch { order: 1; flex-grow: 0; padding: 0 }
+.VPNavBar .appearance, .VPNavBar .extra, .VPNavBar .hamburger { order: 2 }
+.VPNavBar .VPNavBarAppearance::before { margin-inline: 20px }
+.VPNavBar .DocSearch-Button { min-width: 180px; justify-content: space-between; height: 36px; border-radius: 7px }
+.VPNavBar .DocSearch-Button .DocSearch-Button-Placeholder { font-size: 14px; font-weight: 400 }
+.VPNavBar .VPNavBarAppearance .VPSwitch { width: 26px; height: 30px; background: none; border: none }
+.VPNavBar .VPNavBarAppearance .VPSwitch .check { transform: none; inset: 2px; width: 22px; height: 24px; box-shadow: none; background: none }
+.VPNavBar .VPNavBarAppearance .icon { width: 22px; height: 24px }
+.VPNavBar .VPNavBarAppearance .icon [class*="vpi"] { width: 21px; height: 21px; top: 1px; left: 0 }
+.masthead {
+  background: var(--paper);
+  border-bottom: 1px solid var(--vp-c-divider);
+}
+.masthead .wrap {
+  min-height: 340px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  background: url('/handbook.png') no-repeat right 43% / 42% auto;
+}
+.masthead h1 {
+  font-size: 52px;
+  line-height: 1.32;
+  font-weight: 750;
+}
+.masthead h1 span { color: var(--vp-c-brand-1) }
+.masthead p { margin: 16px 0 30px; font-size: 18px; line-height: 1.7; color: var(--vp-c-text-2) }
+.read {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  font-weight: 500;
+  color: white;
+  background: #2763ed;
+  padding: 11px 22px;
+  border-radius: 7px;
+  box-shadow: 0 2px 4px #265fe721;
+  transition: background .2s;
+}
+.read:hover { background: #1b4dcf }
+.tools, .filters, .modes, .meta, .copy h2, .article-info { display: flex; align-items: center }
+.tools {
+  margin: 20px 0 26px;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--vp-c-divider);
+}
+.filters { gap: 34px }
+.filters button { height: 64px; color: var(--vp-c-text-2); font-size: 17px; font-weight: 500; position: relative }
+.filters [aria-pressed=true]::after {
+  content: "";
+  position: absolute;
+  bottom: -1px;
+  inset-inline: 0;
+  height: 3px;
+  border-radius: 2px;
+  background: currentColor;
+}
+.filters [aria-pressed=true], .filters button:hover { color: var(--vp-c-brand-1); font-weight: 600 }
+.modes { gap: 4px }
+.modes button { padding: 7px; color: var(--vp-c-text-3); border-radius: 6px }
+.modes button:hover, .modes [aria-pressed=true] { background: var(--vp-c-brand-soft); color: var(--vp-c-brand-1) }
+.entries { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 24px }
+.entry {
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 8px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: border-color .2s, box-shadow .2s;
+}
+.entry:hover { border-color: #97b5f6; box-shadow: 0 4px 20px #17365b0d }
+.cover { display: grid; place-items: center; background-color: #eef5ff; height: 166px }
+[data-topic=ai-after-sales-solution] .cover { background-color: #eaf9f5 }
+[data-topic=implementation] .cover { background-color: #fff6e8 }
+.dark .cover { filter: brightness(.84) }
+.cover img { width: 232px; max-height: 100%; object-fit: contain }
+.copy { padding: 22px 24px; flex: 1; display: flex; flex-direction: column }
+.copy h2 { font-size: 22px; font-weight: 650; line-height: 1.45; justify-content: space-between }
+.copy h2 svg { color: var(--vp-c-text-3); transition: transform .2s }
+.entry:hover h2, .entry:hover h2 svg { color: var(--vp-c-brand-1) }
+.entry:hover h2 svg { transform: translateX(3px) }
+.copy p { margin: 9px 0 22px; font-size: 15px; line-height: 1.8; color: var(--vp-c-text-2) }
+.meta { font-size: 13px; color: var(--vp-c-text-3); margin-top: auto; gap: 6px }
+.meta i { width: 3px; height: 3px; margin: 0 5px; background: currentColor; border-radius: 50% }
+.entries.list { grid-template-columns: 1fr; gap: 16px }
+.list .entry { flex-direction: row }
+.list .cover { width: 204px; height: auto }
+.list .copy p { margin: 4px 0 12px }
+.signature { margin-top: 60px; border-top: 1px solid var(--vp-c-divider); padding: 24px 0; text-align: center; font-size: 13px; color: var(--vp-c-text-3) }
+
+.article-info { gap: 6px; color: var(--vp-c-text-3); font-size: 14px; margin: 0 0 15px }
+.article-info span { margin-right: 10px; color: var(--vp-c-brand-1) }
+.vp-doc :is(h1,h2,h3) { letter-spacing: 0 }
+.vp-doc p, .vp-doc li { line-height: 1.95 }
+.vp-doc blockquote { border-color: var(--vp-c-brand-1); background: var(--paper); padding: 12px 20px }
+.vp-doc img, .diagram svg { cursor: zoom-in }
+.diagram { background: white; padding: 18px; text-align: center; border: 1px solid #e1e6ef; margin-block: 24px; overflow-x: auto; color: #223048 }
+.diagram svg { display: inline-block; min-width: 310px }
+.diagram svg[aria-roledescription="sequence"] { min-width: 530px }
+dialog { margin: auto; width: min(96%,1100px); max-width: 100%; max-height: 95dvh; background: white; padding: 26px; border-radius: 8px; border: 0; cursor: zoom-out }
+dialog::backdrop { background: #101c31aa }
+dialog img { margin: auto; width: 100%; height: 82dvh; object-fit: contain }
+dialog button { position: absolute; top: 12px; right: 12px; color: #273344 }
+body:has(dialog[open]) { overflow: hidden }
+@media (max-width: 1140px) {
+  .masthead h1 { font-size: 44px }
+  .masthead p { font-size: 16px }
+  .VPNavBar .VPNavBarMenu { gap: 0; padding-left: 18px }
+  .entries { gap: 16px }
+  .copy { padding: 19px 17px }
+}
+@media (max-width: 959px) {
+  .wrap, .VPNavBar:not(.has-sidebar) .container { width: 92% }
+  .masthead .wrap { min-height: 283px }
+  .masthead h1 { font-size: 36px }
+  .masthead p { font-size: 15px; max-width: 57%; margin: 12px 0 23px }
+  .cover { height: 135px }
+  .cover img { width: 185px }
+  .copy h2 { font-size: 19px }
+  .meta { font-size: 12px; gap: 4px }
+  .meta i { margin: 0 2px }
+  .VPNavBar .VPNavBarMenu { padding-left: 12px }
+  .VPNavBar .DocSearch-Button { min-width: 0; background: transparent }
+  .VPNavBar .DocSearch-Button .DocSearch-Button-Placeholder, .VPNavBar .DocSearch-Button .DocSearch-Button-Keys { display: none }
+}
+@media (max-width: 767px) {
+  :root { --vp-nav-height: 60px }
+  .VPNavBar .VPNavBarTitle .title { font-size: 17px }
+  .VPNavBar .title .logo { width: 27px; height: 27px; margin-right: 7px }
+  .VPNavBar .DocSearch-Button { min-width: 0 }
+  .wrap, .VPNavBar:not(.has-sidebar) .container { width: 90% }
+  .masthead .wrap { align-items: center; padding: 37px 0 176px; background-position: center bottom 2px; background-size: 287px }
+  .masthead h1 { font-size: 29px }
+  .masthead p { text-align: center; margin: 10px 0 16px }
+  .masthead p span { display: block }
+  .read { font-size: 14px; padding: 8px 18px; gap: 10px }
+  .tools { margin: 6px 0 18px }
+  .filters { gap: 20px }
+  .filters button { height: 56px; font-size: 15px }
+  .modes button { padding: 6px }
+  .entries { grid-template-columns: 1fr }
+  .copy { padding: 16px 20px }
+  .copy p { margin: 6px 0 12px }
+  .list .cover { display: none }
+  .list .entry { border-width: 0 0 1px; border-radius: 0 }
+  .list .copy { padding: 6px 0 18px }
+  .signature { margin-top: 40px }
+  .diagram { padding: 7px }
+  dialog { padding: 44px 0 12px }
+  .zoom-scroll { overflow: auto; max-height: 78dvh }
+  dialog img { width: auto; min-width: 100%; max-width: 900px; height: auto }
+}
+@media (max-width: 374px) {
+  .masthead h1 { font-size: 25px }
+  .filters { gap: 11px }
+  .filters button { font-size: 14px }
+  .modes { gap: 0 }
+}
