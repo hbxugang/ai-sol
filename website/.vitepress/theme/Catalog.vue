@@ -10,6 +10,8 @@ const active = ref('全部')
 const list = ref(false)
 const shown = computed(() => articles.filter(a => active.value === '全部' || a.category === active.value))
 const articleLink = article => withBase(article.link + '.html')
+const covers = import.meta.glob('./covers/*.png', { eager: true, import: 'default' })
+const articleCover = article => covers[`./covers/${article.slug}.png`] || withBase('/ai-after-sales.png')
 </script>
 
 <template>
@@ -38,7 +40,7 @@ const articleLink = article => withBase(article.link + '.html')
       <div class="entries" :class="{ list }">
         <a v-for="a in shown" :key="a.slug" :href="articleLink(a)" class="entry" :data-topic="a.slug">
           <div class="cover">
-            <img :src="withBase('/ai-after-sales.png')" alt="" />
+            <img :src="articleCover(a)" alt="" />
           </div>
           <div class="copy">
             <h2>{{ a.title }} <ArrowRight :size="20" /></h2>

@@ -104,11 +104,10 @@
   transition: border-color .2s, box-shadow .2s;
 }
 .entry:hover { border-color: #97b5f6; box-shadow: 0 4px 20px #17365b0d }
-.cover { display: grid; place-items: center; background-color: #eef5ff; height: 166px }
-[data-topic=ai-after-sales-solution] .cover { background-color: #eaf9f5 }
+.cover { display: grid; place-items: center; background-color: #fffdf8 }
 [data-topic=implementation] .cover { background-color: #fff6e8 }
 .dark .cover { filter: brightness(.84) }
-.cover img { width: 232px; max-height: 100%; object-fit: contain }
+.cover img { width: 100%; aspect-ratio: 16 / 9; object-fit: contain }
 .copy { padding: 22px 24px; flex: 1; display: flex; flex-direction: column }
 .copy h2 { font-size: 22px; font-weight: 650; line-height: 1.45; justify-content: space-between }
 .copy h2 svg { color: var(--vp-c-text-3); transition: transform .2s }
@@ -149,8 +148,6 @@ body:has(dialog[open]) { overflow: hidden }
   .masthead .wrap { min-height: 283px }
   .masthead h1 { font-size: 36px }
   .masthead p { font-size: 15px; max-width: 57%; margin: 12px 0 23px }
-  .cover { height: 135px }
-  .cover img { width: 185px }
   .copy h2 { font-size: 19px }
   .meta { font-size: 12px; gap: 4px }
   .meta i { margin: 0 2px }
