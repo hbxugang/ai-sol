@@ -4,6 +4,7 @@ title: AI 售后助手解决方案
 category: 业务解决方案
 description: 制造企业如何利用 AI 助手建立设备台账，生成回访和催款任务，并根据跟进结果安排下一次提醒。
 slug: ai-after-sales-solution
+publishedAt: '2026-12-30T13:09:24+08:00'
 order: 2
 ---
 

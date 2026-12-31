@@ -1,7 +1,7 @@
 import { defineConfig } from 'vitepress'
 import { collect } from './content.mjs'
 
-const { articles, sources } = collect()
+const { articles, catalog, sources } = collect()
 const groups = Object.entries(Object.groupBy(articles, a => a.category)).map(([text, pages]) => ({
   text, items: pages.map(a => ({ text: a.title, link: a.link }))
 }))
@@ -28,7 +28,7 @@ export default defineConfig({
   themeConfig: {
     siteTitle: '企业 AI 白皮书',
     logo: '/book.png',
-    articles,
+    articles: catalog,
     nav: [
       { text: '首页', link: '/' },
       ...groups.map(group => group.items.length > 1 ? group : { text: group.text, link: group.items[0].link }),

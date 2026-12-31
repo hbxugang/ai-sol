@@ -4,6 +4,7 @@ title: 企业 AI 实施手册
 category: 业务解决方案
 description: 以售后客诉处理为例，介绍企业如何选择适合 Agent 的业务场景、划分人机职责、验证上线条件，并在上线后持续改进服务。
 slug: enterprise-ai-implementation-guide
+publishedAt: '2026-12-31T11:53:33+08:00'
 order: 3
 ---
 

@@ -4,6 +4,7 @@ title: AI 私域助手解决方案（第一期）｜AI 如何进入私域业务�
 category: 业务解决方案
 description: 以咖啡豆选购为例，介绍 AI 如何结合客户偏好和订单记录起草回复，顾问如何把关，团队如何根据实际回复和客户反馈改进服务。
 slug: ai-private-domain-01
+publishedAt: '2026-12-30T22:37:02+08:00'
 order: 1
 ---
 

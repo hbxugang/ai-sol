@@ -27,7 +27,10 @@ export function collect() {
     const short = basename(file, '.md')
     names.set(short, names.has(short) && names.get(short) !== link ? null : link)
     const minutes = Math.ceil(content.replace(/\s/g, '').length / 350)
-    articles.push({ file, content, meta: { title, description, category, link, slug, order, minutes } })
+    // 首次部署前还没有成功时间，新文先排在首页最前。
+    const publishedAt = data.publishedAt == null ? Infinity : Date.parse(data.publishedAt)
+    if (Number.isNaN(publishedAt)) throw Error(file + ' 的 publishedAt 无效')
+    articles.push({ file, content, publishedAt, meta: { title, description, category, link, slug, order, minutes } })
   }
   articles.sort((a, b) => a.meta.order - b.meta.order)
 
@@ -61,6 +64,7 @@ export function collect() {
   }
   return {
     articles: articles.map(a => a.meta),
+    catalog: [...articles].sort((a, b) => b.publishedAt - a.publishedAt).map(a => a.meta),
     sources: articles.map(a => resolve(root, a.file))
   }
 }
